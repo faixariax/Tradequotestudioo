@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TradeQuote Studio | Instant quote calculators for contractors</title>
+<meta name="claude:search" content="A landing page for TradeQuote Studio, which builds custom instant quote calculators for US home service contractors. Visitors try live demo estimators for garage epoxy, pressure washing and concrete flatwork, compare pricing and email for a mockup. Dark navy with white cards.">
+<style>
+:root{color-scheme:dark;--navy:#0F172A;--card:#fff;--ink:#0F172A;--mute:#526077;--soft:#CBD5E1;--line:#D8DEE9;--green:#10B981;--tint:#E7F8F2;--amber:#F59E0B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--navy);color:#fff;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:auto;padding:0 16px}
+header{padding-top:20px;font-weight:800;font-size:1.05rem}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;letter-spacing:-.025em;margin:40px 0 16px;text-wrap:balance}
+h2{font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.15;margin:0 0 16px;text-wrap:balance}
+h3{font-size:1rem;margin:22px 0 10px}
+.sub{color:var(--soft);font-size:1.1rem;margin:0 0 24px}
+section{padding-top:64px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;width:100%;padding:12px 20px;border:0;border-radius:12px;background:var(--green);color:var(--ink);font:800 1.05rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:18px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tabs button{min-height:58px;padding:6px;border-radius:12px;border:2px solid #334155;background:none;color:#fff;font:700 .88rem/1.2 system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.opts{display:grid;gap:8px}
+@media(min-width:560px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{min-height:60px;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:700 1rem/1.3 system-ui,sans-serif;cursor:pointer}
+.opt small{display:block;color:var(--mute);font-weight:400}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--tint);box-shadow:inset 0 0 0 1px var(--green)}
+.toggle{width:100%}
+.toggle::after{content:"Off";float:right;margin-top:-20px;padding:0 10px;border-radius:20px;background:var(--line);font-size:.8rem}
+.toggle[aria-pressed=true]::after{content:"Added";background:var(--green)}
+input[type=range]{width:100%;height:48px;accent-color:var(--green)}
+.price{margin:22px 0 14px;padding:16px;border-radius:12px;background:var(--navy);color:#fff;border-top:6px solid var(--amber);text-align:center}
+.price output{display:block;font-size:clamp(2rem,9vw,2.8rem);font-weight:800;font-variant-numeric:tabular-nums}
+.price span{color:var(--soft);font-size:.85rem}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:10px}
+label input{display:block;width:100%;min-height:50px;margin-top:4px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:16px system-ui,sans-serif}
+.alert-h{margin:20px 0 8px;font-size:1rem}
+.badge{display:inline-block;margin-bottom:10px;padding:6px 10px;border-radius:20px;background:var(--tint);color:#065F46;font-size:.78rem;font-weight:700;line-height:1.3}
+.alert{background:var(--navy);color:#fff;border-radius:14px;border-top:6px solid var(--green);padding:14px;font-size:.95rem}
+.alert-top{display:flex;justify-content:space-between;gap:8px;font-weight:800;margin-bottom:10px}
+.alert-top span{color:var(--soft);font-weight:400;font-size:.85rem;white-space:nowrap}
+.alert dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.alert dt{color:var(--soft)}
+.alert dd{margin:0;overflow-wrap:anywhere;font-weight:600}
+.range{margin-top:12px;padding:10px;border-radius:10px;background:#1E293B;color:var(--amber);text-align:center;font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
+.range small{display:block;color:var(--soft);font-size:.75rem;font-weight:400}
+.mock{text-align:left;margin-top:16px}
+.ok{margin-top:16px;padding:16px;border-radius:12px;background:var(--tint);border:2px solid var(--green);font-weight:700}
+#err{color:#B91C1C;font-weight:700;font-size:.9rem;margin:8px 0 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border:0}
+.faq summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:1.6rem;color:#047857}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px;color:var(--mute)}
+.versus{display:grid;gap:12px}
+@media(min-width:600px){.versus{grid-template-columns:1fr 1fr}}
+.versus h3{margin:0;font-size:1.15rem}
+.versus ul{padding-left:20px;margin:12px 0 0}
+.versus li{margin-bottom:8px}
+.old{border-top:6px solid var(--amber)}
+.new{border-top:6px solid var(--green);background:var(--tint)}
+ol{padding:0;margin:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:14px;margin-bottom:12px;font-weight:600}
+ol li::before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--ink);display:grid;place-items:center;font-weight:800}
+.cta{text-align:center}
+.cta p{color:var(--mute)}
+.copy{margin-top:10px;background:#fff;border:2px solid var(--line)}
+footer{padding:32px 0;text-align:center;color:var(--soft);font-size:.85rem}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="wrap">TradeQuote Studio</header>
+<main class="wrap">
+<h1>Stop Losing Website Visitors Who Just Want a Quick Ballpark Price.</h1>
+<p class="sub">We build custom, interactive quote calculators tailored to your exact pricing—installed on your website in 24 hours. Pay once ($450), own it forever. Zero monthly fees.</p>
+<a class="btn" href="#demos">Test Live Demos Below ↓</a>
+
+<section id="demos">
+<h2>Try it like a homeowner would</h2>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="epoxy">Garage Floor Epoxy</button>
+<button role="tab" aria-selected="false" data-tab="wash">Pressure Washing</button>
+<button role="tab" aria-selected="false" data-tab="concrete">Concrete Flatwork</button>
+</div>
+
+<div class="card demo" id="epoxy">
+<h3>Garage size</h3>
+<div class="opts" data-group="size">
+<button class="opt" aria-pressed="false" data-v="250">1-Car<small>250 sq ft</small></button>
+<button class="opt" aria-pressed="true" data-v="450">2-Car<small>450 sq ft</small></button>
+<button class="opt" aria-pressed="false" data-v="650">3-Car<small>650 sq ft</small></button>
+</div>
+<h3>Finish type</h3>
+<div class="opts" data-group="finish">
+<button class="opt" aria-pressed="true" data-v="5,7">Full-Broadcast Flake</button>
+<button class="opt" aria-pressed="false" data-v="7,10">Metallic Epoxy</button>
+<button class="opt" aria-pressed="false" data-v="6,9">Polyaspartic Topcoat</button>
+</div>
+<h3>Concrete prep</h3>
+<button class="opt toggle" aria-pressed="false">Crack Repair / Grind</button>
+<div class="price"><span>Estimated price range</span><output aria-live="polite">$2,250 – $3,150</output></div>
+</div>
+
+<div class="card demo" id="wash" hidden>
+<h3>Service</h3>
+<div class="opts" data-group="service">
+<button class="opt" aria-pressed="true" data-v="house">House Soft Wash</button>
+<button class="opt" aria-pressed="false" data-v="drive">Driveway &amp; Sidewalk</button>
+<button class="opt" aria-pressed="false" data-v="roof">Roof Wash</button>
+</div>
+<h3>Property size</h3>
+<div class="opts" data-group="size">
+<button class="opt" aria-pressed="false" data-v="0">Small<small>Under 1,500 sq ft</small></button>
+<button class="opt" aria-pressed="true" data-v="1">Medium<small>1,500–2,500 sq ft</small></button>
+<button class="opt" aria-pressed="false" data-v="2">Large<small>2,500+ sq ft</small></button>
+</div>
+<h3>Add-on</h3>
+<button class="opt toggle" aria-pressed="false">Paver Sealing</button>
+<div class="price"><span>Estimated price range</span><output aria-live="polite">$350 – $500</output></div>
+</div>
+
+<div class="card demo" id="concrete" hidden>
+<h3>Project type</h3>
+<div class="opts" data-group="project">
+<button class="opt" aria-pressed="true" data-v="1">Driveway</button>
+<button class="opt" aria-pressed="false" data-v="1">Backyard Patio</button>
+<button class="opt" aria-pressed="false" data-v="1.15">Pool Deck</button>
+</div>
+<h3>Square footage: <span id="sqv">500</span> sq ft</h3>
+<input type="range" id="sq" min="200" max="1500" step="50" value="500" aria-label="Square footage">
+<h3>Finish and thickness</h3>
+<div class="opts" data-group="finish">
+<button class="opt" aria-pressed="true" data-v="7,10">Broom Finish 4"</button>
+<button class="opt" aria-pressed="false" data-v="12,18">Stamped Concrete</button>
+<button class="opt" aria-pressed="false" data-v="10,14">6" Heavy Duty + Rebar</button>
+</div>
+<div class="price"><span>Estimated price range</span><output aria-live="polite">$3,500 – $5,000</output></div>
+</div>
+
+<form class="card" id="lead" style="margin-top:12px">
+<h3 style="margin-top:0">Get My Exact Quote</h3>
+<label>Name<input name="name" autocomplete="name" placeholder="Jane Homeowner"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0123"></label>
+<label>Email<input name="email" type="email" autocomplete="email" placeholder="jane@example.com"></label>
+<button class="btn">Get My Exact Quote</button>
+<h3 class="alert-h">What You Receive in Your Inbox / Phone</h3>
+<div class="badge">Live Contractor Alert Preview — Sent instantly to your email &amp; SMS on your real site</div>
+<div class="alert" id="alert" aria-live="polite"></div>
+</form>
+</section>
+
+<section>
+<h2>Why Contractors Switch From Monthly Software</h2>
+<div class="versus">
+<div class="card old"><h3>Monthly Quoting Apps<br>($150–$299/mo forever)</h3>
+<ul><li>$1,800–$3,588 every year</li><li>The bill keeps coming, busy season or slow</li><li>You rent access to the tool</li></ul></div>
+<div class="card new"><h3>TradeQuote Custom Build<br>($450 One-Time — You Own 100%)</h3>
+<ul><li>$450 total, zero monthly fees</li><li>Built around your services, pricing and brand</li><li>Yours to keep, installed in 24 hours</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>Three steps to pre-qualified leads</h2>
+<ol>
+<li>Share your services &amp; rough pricing ranges.</li>
+<li>We build &amp; brand your custom calculator in 24 hours.</li>
+<li>Paste 1 line of code onto your site (or link your “Get Quote” button) and start receiving pre-qualified leads.</li>
+</ol>
+</section>
+
+<section>
+<div class="card cta">
+<h2>Want a Free Custom Mockup With Your Brand Colors?</h2>
+<p>Fill in the form below, or message us back on Instagram or Facebook, to see a 15-second demo built for your company.</p>
+<form class="mock" id="mock" action="https://formsubmit.co/faixariax.webtools@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New TradeQuote Free Mockup Request">
+<input type="hidden" name="_captcha" value="false">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Company Name<input name="company" required autocomplete="organization" placeholder="Smith Epoxy Floors"></label>
+<label>Website URL or Instagram Handle<input name="website_or_instagram" required placeholder="smithepoxy.com or @smithepoxy"></label>
+<label>Your Email or Phone Number<input name="contact" required placeholder="you@company.com or (555) 555-0123"></label>
+<button class="btn">Send My Free 15-Second Mockup →</button>
+<p id="err" role="alert" hidden></p>
+</form>
+<button type="button" class="btn copy" id="copy">Copy faixariax.webtools@gmail.com</button>
+</div>
+</section>
+<section>
+<h2>Quick answers</h2>
+<div class="card faq">
+<details><summary>Does this work with Wix, Squarespace, WordPress, or GoDaddy?</summary><p>Yes—just paste 1 snippet of code or link your existing “Get a Quote” button.</p></details>
+<details><summary>Can I change my prices later?</summary><p>Yes, we give you the clean source files and show you how to edit any rate in 30 seconds, or we update it for you free for 30 days.</p></details>
+<details><summary>How do I receive the leads?</summary><p>Every quote request is sent straight to your email inbox with the homeowner’s contact info and project specs.</p></details>
+</div>
+</section>
+</main>
+<footer class="wrap">TradeQuote Studio · faixariax.webtools@gmail.com</footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const wash={house:[[250,350],[350,500],[500,700]],drive:[[125,175],[175,250],[250,375]],roof:[[350,500],[500,700],[700,1000]]},seal=[[400,650],[650,1000],[1000,1500]];
+let active='epoxy';
+const pick=(d,g)=>$(`[data-group="${g}"] [aria-pressed=true]`,d);
+const money=n=>'$'+(Math.round(n/25)*25).toLocaleString('en-US');
+function calc(){
+  const d=document.getElementById(active),t=$('.toggle',d),on=t&&t.getAttribute('aria-pressed')==='true';
+  let r;
+  if(active==='epoxy'){
+    const s=+pick(d,'size').dataset.v;
+    r=pick(d,'finish').dataset.v.split(',').map((x,i)=>s*(+x+(on?[.75,1.5][i]:0)));
+  }else if(active==='wash'){
+    const s=+pick(d,'size').dataset.v;
+    r=wash[pick(d,'service').dataset.v][s].map((x,i)=>x+(on?seal[s][i]:0));
+  }else{
+    const s=+$('#sq').value,m=+pick(d,'project').dataset.v;
+    $('#sqv').textContent=s.toLocaleString('en-US');
+    r=pick(d,'finish').dataset.v.split(',').map(x=>s*x*m);
+  }
+  $('output',d).textContent=money(r[0])+' – '+money(r[1]);
+  preview();
+}
+function preview(){
+  const d=document.getElementById(active),f=$('#lead').elements;
+  const specs=$$('[data-group] [aria-pressed=true]',d).map(b=>b.firstChild.textContent.trim());
+  if(active==='concrete')specs.push($('#sqv').textContent+' sq ft');
+  const t=$('.toggle',d);
+  if(t&&t.getAttribute('aria-pressed')==='true')specs.push(t.textContent);
+  const rows=[['Name',f.name.value||'Jane Homeowner'],['Phone',f.phone.value||'(555) 555-0123'],['Email',f.email.value||'jane@example.com'],['Service',$(`[data-tab="${active}"]`).textContent],['Specs',specs.join(' · ')]];
+  const a=$('#alert');a.textContent='';
+  const hd=document.createElement('div');hd.className='alert-top';
+  const ttl=document.createElement('div');ttl.textContent='🔔 New quote request';
+  const when=document.createElement('span');when.textContent='Just now';
+  hd.append(ttl,when);
+  const dl=document.createElement('dl');
+  rows.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd)});
+  const rg=document.createElement('div');rg.className='range';rg.textContent=$('output',d).textContent;
+  const lab=document.createElement('small');lab.textContent='Estimated price range shown';rg.prepend(lab);
+  a.append(hd,dl,rg);
+}
+$$('.demo .opt').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('toggle'))b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+  else $$('.opt',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  calc();
+});
+$$('[data-tab]').forEach(b=>b.onclick=()=>{
+  active=b.dataset.tab;
+  $$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$('.demo').forEach(d=>d.hidden=d.id!==active);
+  calc();
+});
+$('#sq').oninput=calc;
+$('#lead').oninput=preview;
+$('#lead').onsubmit=e=>{e.preventDefault();preview();$('#alert').scrollIntoView({block:'nearest'})};
+$('#copy').onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('faixariax.webtools@gmail.com');b.textContent='Email copied'}
+  catch{b.textContent='Press and hold to copy: faixariax.webtools@gmail.com';b.style.userSelect='text'}
+};
+$('#mock').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.currentTarget,btn=$('button',f);
+  $('#err').hidden=true;btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/faixariax.webtools@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    if(!r.ok)throw new Error('send failed');
+    const ok=document.createElement('div');ok.className='ok';ok.setAttribute('role','status');
+    ok.textContent='Thanks! Your request is in. We’ll reach out with your free 15-second mockup.';
+    f.replaceWith(ok);
+  }catch{f.submit()}
+};
+calc();
+</script>
+</body>
+</html>
